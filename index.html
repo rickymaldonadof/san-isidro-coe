@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Isidro · Cup of Excellence Guatemala 2026 — Rank #3</title>
+<meta name="description" content="La Rosita — Agrícola San Isidro. 3rd Place, Cup of Excellence Guatemala 2026. Honey Bourbon, 88.93 points. Rooted in family tradition since 1896.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Cormorant+SC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+:root{
+  --ink:#0b0d0a;
+  --ink-soft:#141712;
+  --cream:#f4efe4;
+  --cream-dim:#c8c2b2;
+  --gold:#c9a64e;
+  --gold-bright:#e3c878;
+  --green:#3a5a3a;
+  --green-deep:#1c2a1c;
+  --peach:#e8a87c;
+  --line:rgba(201,166,78,0.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold);color:var(--ink);}
+
+/* ---------- Typographic primitives ---------- */
+.serif{font-family:'Cormorant Garamond',serif;}
+.eyebrow{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-weight:400;
+  font-size:.72rem;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:1.05;}
+
+/* ---------- Loader ---------- */
+#loader{
+  position:fixed;inset:0;background:var(--ink);z-index:9999;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  transition:opacity 1.1s ease, visibility 1.1s ease;
+}
+#loader.hidden{opacity:0;visibility:hidden;}
+.loader-mark{
+  font-family:'Cormorant SC',serif;font-size:clamp(1.6rem,4vw,2.4rem);
+  letter-spacing:.3em;color:var(--cream);
+  opacity:0;transform:translateY(14px);
+}
+.loader-logo{
+  width:clamp(160px,26vw,250px);height:auto;
+  opacity:0;transform:translateY(14px);
+}
+.loader-line{
+  width:0;height:1px;background:var(--gold);margin-top:1.4rem;
+}
+.loader-sub{
+  margin-top:1.2rem;font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--cream-dim);opacity:0;
+}
+
+/* ---------- Progress bar ---------- */
+#progress{
+  position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-bright));
+  z-index:1000;
+}
+
+/* ---------- Nav ---------- */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:900;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.6rem clamp(1.5rem,5vw,4rem);
+  mix-blend-mode:difference;
+}
+nav .brand{font-family:'Cormorant SC',serif;letter-spacing:.28em;font-size:.95rem;color:#fff;}
+nav .nav-right{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:#fff;opacity:.85;}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;height:100vh;min-height:640px;width:100%;
+  display:flex;align-items:flex-end;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('images/cover-finca-volcan.jpg') 35% 0%/cover no-repeat;
+  transform:scale(1.12);
+  transform-origin:center top;
+  will-change:transform;
+  filter:saturate(1.08) contrast(1.06);
+}
+.hero-veil{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to top, rgba(11,13,10,0.88) 0%, rgba(11,13,10,0.12) 48%, rgba(11,13,10,0.22) 100%);
+}
+.hero-grain{position:absolute;inset:0;opacity:.11;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.hero-content{
+  position:relative;z-index:5;
+  padding:0 clamp(1.5rem,6vw,5rem) clamp(3rem,7vh,6rem);
+  width:100%;
+}
+.hero-award{
+  display:inline-flex;align-items:center;gap:.8rem;
+  border:1px solid var(--line);border-radius:100px;
+  padding:.5rem 1.2rem;margin-bottom:1.8rem;
+  backdrop-filter:blur(6px);background:rgba(11,13,10,0.3);
+}
+.hero-award .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 12px var(--gold-bright);}
+.hero-award span{font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cream);}
+.hero h1{
+  font-size:clamp(3.4rem,12vw,9rem);
+  font-weight:300;letter-spacing:.02em;color:#fff;
+  line-height:.92;
+  text-shadow:0 2px 40px rgba(0,0,0,0.55), 0 1px 8px rgba(0,0,0,0.4);
+}
+.hero h1 em{font-style:italic;color:var(--gold-bright);text-shadow:0 0 38px rgba(227,200,120,0.45),0 2px 30px rgba(0,0,0,0.5);}
+.hero-tagline{
+  margin-top:1.4rem;max-width:34ch;
+  font-size:clamp(1rem,1.4vw,1.18rem);font-weight:300;color:var(--cream-dim);
+}
+.hero-meta{
+  margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:2.4rem;
+  padding-top:1.8rem;border-top:1px solid var(--line);
+}
+.hero-meta div .k{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);}
+.hero-meta div .v{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;margin-top:.2rem;}
+.scroll-cue{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:6;
+  font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--cream-dim);
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+}
+.scroll-cue .bar{width:1px;height:42px;background:linear-gradient(var(--gold),transparent);}
+
+/* ---------- Section shell ---------- */
+section{position:relative;}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(5rem,12vh,9rem) clamp(1.5rem,6vw,5rem);}
+.reveal{opacity:0;transform:translateY(40px);}
+
+/* ---------- Award feature ---------- */
+.award{background:var(--ink-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.award-grid{display:grid;grid-template-columns:0.85fr 1.25fr;gap:clamp(2rem,5vw,5rem);align-items:center;}
+.award-score{text-align:left;}
+.award-score .eyebrow{display:block;margin-bottom:1.4rem;}
+.award-score .big{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(5rem,14vw,11rem);
+  line-height:.8;color:var(--gold-bright);font-weight:300;
+  text-shadow:0 0 50px rgba(227,200,120,0.4);
+}
+.award-score .big sup{font-size:.32em;color:var(--cream-dim);vertical-align:super;letter-spacing:.05em;}
+.award-score .place{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(1.25rem,2.3vw,1.9rem);
+  color:#fff;margin-top:.6rem;font-style:italic;white-space:nowrap;
+}
+.award-score .desc{margin-top:1.6rem;max-width:40ch;color:var(--cream-dim);font-size:.95rem;}
+.award-table{border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.5);}
+.award-table img{width:100%;display:block;}
+.award-table .cap{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);padding:.9rem 1.2rem;background:var(--ink);text-align:center;}
+
+/* ---------- Story (phoenix) ---------- */
+.story{position:relative;}
+.story-pin{position:relative;}
+.chapter{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;
+  padding:clamp(4rem,9vh,7rem) 0;
+}
+.chapter.flip .chapter-text{order:2;}
+.chapter-num{font-family:'Cormorant SC',serif;font-size:.8rem;letter-spacing:.4em;color:var(--gold);margin-bottom:1.4rem;}
+.chapter h2{font-size:clamp(2.2rem,5vw,4rem);margin-bottom:1.6rem;color:#fff;}
+.chapter h2 em{font-style:italic;color:var(--gold-bright);}
+.chapter p{color:var(--cream-dim);font-size:1.02rem;margin-bottom:1.1rem;max-width:46ch;}
+.chapter p .lead{color:var(--cream);}
+.chapter-img{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,0.55);}
+.chapter-img img{width:100%;display:block;filter:saturate(.96);transition:transform 1.4s cubic-bezier(.2,.8,.2,1);}
+.chapter-img::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(0,0,0,0.5);pointer-events:none;}
+.chapter-img .tag{
+  position:absolute;bottom:1rem;left:1rem;z-index:3;
+  font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:#fff;
+  background:rgba(11,13,10,0.55);backdrop-filter:blur(6px);
+  padding:.4rem .9rem;border:1px solid var(--line);border-radius:3px;
+}
+.chapter-img .tag.tag-right{left:auto;right:1rem;}
+.future-note{
+  position:relative;overflow:hidden;text-align:center;
+  margin:clamp(2.5rem,6vh,4.5rem) 0 0;
+  padding:clamp(4.5rem,11vh,7.5rem) clamp(1.5rem,5vw,4rem);
+  border-radius:8px;
+  background:
+    linear-gradient(rgba(8,11,8,0.78),rgba(8,11,8,0.86)),
+    url('images/future-plantacion.jpg') center 30%/cover no-repeat;
+  box-shadow:0 30px 80px rgba(0,0,0,0.55);
+  border:1px solid var(--line);
+}
+.future-note > *{position:relative;z-index:2;}
+.future-note .chapter-num{margin-bottom:1.2rem;color:var(--gold-bright);}
+.future-note h2{font-size:clamp(2rem,4.5vw,3.4rem);color:#fff;margin-bottom:1.6rem;text-shadow:0 2px 24px rgba(0,0,0,0.5);}
+.future-note h2 em{font-style:italic;color:var(--gold-bright);}
+.future-note p{color:var(--cream);font-size:1.04rem;margin:0 auto 1.1rem;max-width:50ch;text-shadow:0 1px 12px rgba(0,0,0,0.55);}
+.future-note strong{color:var(--gold-bright);font-weight:500;}
+
+/* ---------- Quote band ---------- */
+.quote{
+  position:relative;min-height:80vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;overflow:hidden;
+}
+.quote-bg{position:absolute;inset:0;background:url('images/quote-volcan-niebla.jpg') center 0%/cover no-repeat;transform:scale(1.04);will-change:transform;}
+.quote-veil{position:absolute;inset:0;background:rgba(11,13,10,0.58);}
+.quote-content{position:relative;z-index:3;max-width:24ch;padding:0 1.5rem;}
+.quote-content .mark{font-family:'Cormorant Garamond',serif;font-size:6rem;line-height:0;color:var(--gold);opacity:.5;}
+.quote-content blockquote{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+  font-size:clamp(1.8rem,4.5vw,3.4rem);line-height:1.2;color:#fff;margin:1rem 0 1.6rem;
+  text-shadow:0 2px 30px rgba(0,0,0,0.6);
+}
+.quote-content cite{font-style:normal;font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);}
+
+/* ---------- La Rosita ---------- */
+.rosita{background:var(--green-deep);border-top:1px solid var(--line);}
+.rosita-grid{display:grid;grid-template-columns:0.85fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;}
+.rosita-img{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 40px 100px rgba(0,0,0,0.6);border:1px solid var(--line);}
+.rosita-img img{width:100%;display:block;}
+.rosita-tag{
+  position:absolute;bottom:1rem;left:1rem;z-index:3;
+  font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:#fff;
+  background:rgba(11,13,10,0.6);backdrop-filter:blur(6px);
+  padding:.45rem .9rem;border:1px solid var(--line);border-radius:3px;
+}
+.rosita-text .eyebrow{display:block;margin-bottom:1.2rem;font-size:.9rem;}
+.rosita-text h2{font-size:clamp(2.2rem,5vw,4rem);color:#fff;margin-bottom:1.6rem;}
+.rosita-text h2 em{font-style:italic;color:var(--gold-bright);}
+.rosita-text p{color:var(--cream-dim);font-size:1.02rem;margin-bottom:1.1rem;max-width:48ch;}
+.rosita-text strong{color:var(--cream);font-weight:500;}
+.rosita-close{font-family:'Cormorant Garamond',serif !important;font-style:italic;
+  font-size:1.4rem !important;color:var(--gold-bright) !important;line-height:1.4;margin-top:1.6rem !important;}
+
+/* ---------- The Lot ---------- */
+.lot{background:var(--ink);border-top:1px solid rgba(201,166,78,0.32);}
+.section-ornament{color:var(--gold);font-size:.8rem;letter-spacing:.8em;margin-bottom:1.8rem;opacity:.65;}
+.lot-head{text-align:center;max-width:60ch;margin:0 auto clamp(3rem,6vh,5rem);}
+.lot-head .eyebrow{display:block;margin-bottom:1.4rem;font-size:1.05rem;letter-spacing:.36em;color:var(--peach);}
+.lot-head h2{font-size:clamp(2.4rem,6vw,4.6rem);color:#fff;margin-bottom:1.4rem;}
+.lot-head h2 em{font-style:italic;color:var(--peach);}
+.lot-head p{color:var(--cream-dim);font-size:1.05rem;}
+.lot-showcase{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.lot-showcase figure{position:relative;overflow:hidden;border-radius:4px;}
+.lot-showcase img{width:100%;height:100%;object-fit:cover;display:block;}
+.lot-showcase .big-fig{grid-row:span 2;}
+.lot-showcase.two-up{grid-template-columns:1fr 1fr;}
+.lot-showcase.two-up figure{aspect-ratio:4/5;}
+.lot-showcase.cycle{grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.lot-showcase.cycle figure{aspect-ratio:3/4;}
+.lot-showcase.cycle .cycle-step{
+  position:absolute;top:1rem;left:1rem;z-index:4;
+  font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);
+  background:var(--gold);padding:.35rem .8rem;border-radius:100px;font-weight:500;
+}
+.lot-showcase figcaption{
+  position:absolute;bottom:0;left:0;right:0;padding:1.4rem;
+  background:linear-gradient(to top,rgba(11,13,10,0.9),transparent);
+  font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);
+}
+.lot-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:1.5rem;border:1px solid var(--line);}
+.lot-specs > div{background:var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.6rem 1.2rem;}
+.lot-specs .k{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);}
+.lot-specs .v{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;margin-top:.5rem;}
+.lot-specs > .spec-split{padding:0;}
+.lot-specs .spec-split .spec-half{flex:1;width:100%;padding:1rem 1.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.lot-specs .spec-split .spec-half:first-child{border-bottom:1px solid var(--line);}
+.lot-specs .spec-split .v{font-size:1.25rem;}
+
+/* ---------- Accolades ---------- */
+.accolades{background:var(--ink-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;}
+.accolades-head{max-width:56ch;margin:0 auto clamp(3rem,6vh,4.5rem);}
+.accolades-head .eyebrow{display:block;margin-bottom:1.4rem;}
+.accolades-head h2{font-size:clamp(2.2rem,5vw,4rem);color:#fff;margin-bottom:1.4rem;}
+.accolades-head h2 em{font-style:italic;color:var(--gold-bright);}
+.accolades-head p{color:var(--cream-dim);font-size:1.02rem;}
+.accolades-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.accolade-card{
+  position:relative;overflow:hidden;
+  background:var(--ink);border:1px solid var(--line);border-radius:6px;
+  padding:clamp(2.4rem,4vw,3.2rem) 1.6rem;display:flex;flex-direction:column;align-items:center;
+  min-height:340px;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s,box-shadow .5s;
+}
+.accolade-card:hover{transform:translateY(-10px);border-color:var(--gold);box-shadow:0 30px 70px rgba(0,0,0,0.55);}
+.accolade-card.featured{background:linear-gradient(180deg,rgba(201,166,78,0.08),var(--ink));border-color:rgba(201,166,78,0.4);}
+.accolade-card.has-bg{border-color:rgba(201,166,78,0.4);}
+.accolade-card.has-bg::before{
+  content:'';position:absolute;inset:0;z-index:0;
+  background-size:cover;background-position:center;
+  transition:transform 1.2s cubic-bezier(.2,.8,.2,1);
+}
+.accolade-card.has-bg::after{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(8,11,8,0.42) 0%,rgba(8,11,8,0.58) 45%,rgba(8,11,8,0.82) 100%);
+}
+.accolade-card.has-bg h3,.accolade-card.has-bg .accolade-cat{text-shadow:0 1px 10px rgba(0,0,0,0.85);}
+.accolade-card.has-bg .accolade-cat{color:var(--cream);}
+.accolade-card.has-bg:hover::before{transform:scale(1.07);}
+.accolade-card.bg-regional::before{background-image:url('images/accolade-regional.jpg');}
+.accolade-card.bg-national::before{background-image:url('images/accolade-national.jpg');}
+.accolade-card.bg-coe::before{background-image:url('images/diploma-coe.jpg');background-position:center 35%;}
+.accolade-card.has-bg > *{position:relative;z-index:2;}
+.accolade-emblem{
+  width:92px;height:92px;border-radius:50%;border:1px solid var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin-bottom:1.6rem;position:relative;
+  box-shadow:0 0 28px rgba(227,200,120,0.3),inset 0 0 18px rgba(227,200,120,0.12);
+}
+.accolade-emblem .star{position:absolute;top:-9px;background:var(--ink);color:var(--gold);font-size:.8rem;padding:0 4px;}
+.accolade-card.featured .accolade-emblem .star{background:#1a1810;}
+.accolade-emblem .place{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold-bright);line-height:1;}
+.accolade-emblem .place sup{font-size:.4em;}
+.accolade-card h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:#fff;margin-bottom:.8rem;}
+.accolade-cat{font-size:.86rem;color:var(--cream-dim);line-height:1.6;margin-bottom:1rem;flex:1;}
+.accolade-org{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding-top:1rem;border-top:1px solid var(--line);width:100%;}
+
+/* ---------- Lineage ---------- */
+.lineage{text-align:center;position:relative;overflow:hidden;}
+.lineage::before{
+  content:'1896';position:absolute;top:-2.5rem;left:50%;transform:translateX(-50%);
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(14rem,34vw,30rem);line-height:1;color:#fff;
+  opacity:.06;letter-spacing:.05em;pointer-events:none;z-index:0;white-space:nowrap;
+  background:linear-gradient(180deg,var(--gold-bright),transparent);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lineage > .wrap{position:relative;z-index:1;}
+.lineage .eyebrow{display:block;margin-bottom:1.4rem;}
+.lineage h2{font-size:clamp(2.2rem,5vw,4rem);color:#fff;margin-bottom:1.2rem;}
+.lineage h2 em{font-style:italic;color:var(--gold-bright);}
+.lineage > .wrap > p{max-width:54ch;margin:0 auto 3.5rem;color:var(--cream-dim);}
+.lineage-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:end;}
+.lineage-bridge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding-bottom:3rem;}
+.lineage-bridge .bridge-line{width:1px;flex:1;min-height:40px;background:linear-gradient(var(--line),var(--gold));}
+.lineage-bridge .bridge-line:last-child{background:linear-gradient(var(--gold),var(--line));}
+.lineage-bridge .bridge-text{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-bright);text-align:center;line-height:1;}
+.lineage-bridge .bridge-text span{display:block;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);margin-top:.4rem;}
+.lineage-card figure{overflow:hidden;border-radius:4px;border:1px solid var(--line);aspect-ratio:4/3;}
+.lineage-card img{width:100%;height:100%;object-fit:cover;display:block;}
+.lineage-card figure.founders-fig{background:#07090a;display:flex;align-items:center;justify-content:center;}
+.lineage-card figure.founders-fig img{object-fit:contain;}
+.lineage-card .yr{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold-bright);margin-top:1.2rem;}
+.lineage-card .lbl{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);margin-top:.3rem;}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;overflow:hidden;text-align:center;}
+.cta-bg{position:absolute;inset:0;background:url('images/cover-finca-volcan.jpg') center/cover no-repeat;transform:scale(1.1);}
+.cta-veil{position:absolute;inset:0;background:linear-gradient(rgba(11,13,10,0.85),rgba(11,13,10,0.95));}
+.cta-content{position:relative;z-index:3;max-width:60ch;margin:0 auto;}
+.cta .eyebrow{display:block;margin-bottom:1.6rem;}
+.cta h2{font-size:clamp(2.6rem,7vw,5.4rem);color:#fff;margin-bottom:1.4rem;line-height:1;}
+.cta h2 em{font-style:italic;color:var(--gold-bright);}
+.cta p{color:var(--cream-dim);font-size:1.1rem;margin-bottom:.6rem;}
+.cta .date{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--peach);font-style:italic;margin:1.4rem 0 2.6rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:1rem;
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--ink);
+  font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:.92rem;letter-spacing:.2em;text-transform:uppercase;
+  padding:1.55rem 3.6rem;border-radius:100px;text-decoration:none;
+  transition:all .4s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 18px 55px rgba(201,166,78,0.4);
+  animation:btnPulse 2.6s ease-in-out infinite;
+}
+@keyframes btnPulse{
+  0%,100%{box-shadow:0 18px 55px rgba(201,166,78,0.38);}
+  50%{box-shadow:0 18px 70px rgba(227,200,120,0.62);}
+}
+.btn:hover{background:var(--gold-bright);transform:translateY(-4px) scale(1.03);box-shadow:0 26px 75px rgba(227,200,120,0.6);animation:none;}
+.btn .arr{transition:transform .4s;}
+.btn:hover .arr{transform:translateX(5px);}
+.cta-note{margin-top:1.8rem;font-size:.72rem;letter-spacing:.05em;color:var(--cream-dim);}
+.cta-note .oneliner{display:block;white-space:nowrap;font-size:clamp(.5rem,1.7vw,.72rem);margin-bottom:.4rem;}
+.cta-note a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line);}
+
+/* ---------- Footer ---------- */
+footer{background:var(--ink);border-top:1px solid var(--line);text-align:center;padding:clamp(3rem,6vh,4.5rem) 1.5rem;}
+footer .fmark{font-family:'Cormorant SC',serif;letter-spacing:.3em;font-size:1.1rem;color:var(--cream);margin-bottom:1rem;}
+footer .fline{font-size:.7rem;letter-spacing:.18em;color:var(--cream-dim);text-transform:uppercase;}
+footer .fcontact{margin-top:1.2rem;font-size:.8rem;color:var(--cream-dim);}
+footer .fcontact a{color:var(--gold);text-decoration:none;}
+footer .fsocial{display:inline-flex;align-items:center;gap:1.2rem;margin-top:1.4rem;flex-wrap:wrap;justify-content:center;}
+footer .fsocial .social-ic{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  display:inline-flex;align-items:center;justify-content:center;color:var(--gold);
+  transition:all .35s cubic-bezier(.2,.8,.2,1);
+}
+footer .fsocial .social-ic:hover{background:var(--gold);color:var(--ink);transform:translateY(-3px);box-shadow:0 10px 26px rgba(201,166,78,0.4);}
+footer .fsocial .social-ic svg{width:19px;height:19px;fill:currentColor;}
+footer .fsocial .femail{color:var(--gold);text-decoration:none;font-size:.82rem;letter-spacing:.02em;}
+footer .fsocial .femail:hover{color:var(--gold-bright);}
+
+/* ---------- Responsive ---------- */
+@media(max-width:860px){
+  .award-grid,.chapter,.chapter.flip,.lot-showcase,.lot-showcase.two-up,.lot-showcase.cycle,.lineage-grid,.rosita-grid,.accolades-grid{grid-template-columns:1fr;}
+  .chapter.flip .chapter-text{order:0;}
+  .lot-showcase .big-fig{grid-row:auto;}
+  .lot-showcase.two-up figure,.lot-showcase.cycle figure{aspect-ratio:4/3;}
+  .lot-specs{grid-template-columns:repeat(2,1fr);}
+  .hero-meta{gap:1.4rem;}
+  nav .nav-right{display:none;}
+  .rosita-img{max-width:420px;margin:0 auto;}
+  .lineage-bridge{flex-direction:row;padding:1rem 0 2rem;}
+  .lineage-bridge .bridge-line{height:1px;min-height:0;min-width:40px;background:linear-gradient(90deg,var(--line),var(--gold));}
+  .lineage-bridge .bridge-line:last-child{background:linear-gradient(90deg,var(--gold),var(--line));}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <img class="loader-logo" src="images/logo-sanisidro.png" alt="San Isidro Estate · 1896">
+  <div class="loader-line"></div>
+  <div class="loader-sub">Quetzaltenango · Guatemala</div>
+</div>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="brand">SAN ISIDRO</div>
+  <div class="nav-right">Cup of Excellence · Guatemala 2026</div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-veil"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <div class="hero-award">
+      <span class="dot"></span>
+      <span>3rd Place · Experimental / One of a Kind · Guatemala 2026</span>
+    </div>
+    <h1>San&nbsp;Isidro<br><em>La Rosita</em></h1>
+    <p class="hero-tagline">A honey-processed Bourbon born from volcanic soil, ranked among the finest coffees of Guatemala.</p>
+    <div class="hero-meta">
+      <div><div class="k">Score</div><div class="v">88.93</div></div>
+      <div><div class="k">Process</div><div class="v">Honey</div></div>
+      <div><div class="k">Variety</div><div class="v">Bourbon</div></div>
+      <div><div class="k">Origin</div><div class="v">Quetzaltenango</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="bar"></span></div>
+</header>
+
+<!-- AWARD -->
+<section class="award">
+  <div class="wrap">
+    <div class="award-grid">
+      <div class="award-score reveal">
+        <span class="eyebrow">Cup of Excellence · Guatemala 2026</span>
+        <div class="big">88.93<sup>pts</sup></div>
+        <div class="place">Third Place — Experimental / One of a Kind</div>
+        <p class="desc">Of nearly 200 lots presented — already among the finest in Guatemala — only a select few are crowned Cup of Excellence. La Rosita earned its place among them: the highest distinction in the world of coffee.</p>
+      </div>
+      <div class="award-table reveal">
+        <img src="images/lote-ganador-tabla.jpg" alt="Official Cup of Excellence Guatemala 2026 results — La Rosita, Rank 3, 88.93 points">
+        <div class="cap">Official Results · Cup of Excellence Guatemala 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="wrap">
+
+    <div class="chapter reveal">
+      <div class="chapter-text">
+        <div class="chapter-num">I · 1896</div>
+        <h2>Born of <em>volcano</em><br>and devotion</h2>
+        <p><span class="lead">In 1896, Félix Maldonado Robles and his beloved Annie Velotte Leland Culley planted their first coffee trees on the slopes of the Lacandón Volcano.</span></p>
+        <p>They named the estate for Félix's grandfather, Ysidro, and for Saint Isidore the Labourer — patron of farmers. A name that, over more than a century, became a legacy.</p>
+      </div>
+      <div class="chapter-img"><img src="images/casco-antiguo.jpg" alt="The historic San Isidro estate house"><span class="tag">The Estate · Early Years</span></div>
+    </div>
+
+    <div class="chapter flip reveal">
+      <div class="chapter-text">
+        <div class="chapter-num">II · 1902</div>
+        <h2>Then the mountain <em>roared</em></h2>
+        <p><span class="lead">In 1902, the Santa María volcano erupted. Ash fell like grey snow, burying the coffee in a silent shroud.</span></p>
+        <p>The family crossed an ocean to begin again in Pennsylvania — yet Félix's spirit never left the land. In exile, he imported Guatemalan coffee and sold it under a fearless name: <em>"The world's best coffee."</em></p>
+      </div>
+      <div class="chapter-img"><img src="images/fundadores.jpg" alt="The founders, Félix and Annie Maldonado, with their son"><span class="tag">The Founders · Pennsylvania, 1902</span></div>
+    </div>
+
+    <div class="chapter reveal">
+      <div class="chapter-text">
+        <div class="chapter-num">III · 1904</div>
+        <h2>From the ashes,<br>a <em>treasure</em> rose</h2>
+        <p><span class="lead">Two years later, in 1904, a letter arrived from Guatemala. The plantation had risen from the ashes.</span></p>
+        <p>The volcanic soil, made richer by the very eruption that buried it, gave new life to the estate. At its heart: the original red Bourbon — the same genetics, unbroken, for over 120 years. Strictly hard bean, without exception.</p>
+      </div>
+      <div class="chapter-img"><img src="images/casco-actual.jpg" alt="The San Isidro estate today, with the coffee patio"><span class="tag tag-right">San Isidro Today</span></div>
+    </div>
+
+    <div class="future-note reveal">
+      <div class="chapter-num">IV · The Future</div>
+      <h2>Beyond the <em>Bourbon</em></h2>
+      <p>Rooted in tradition, yet never still. Today we are cultivating exceptional lots of <strong>Geisha, Pacamara, Maragogype</strong> and <strong>Typica</strong> — each a new voice rising from our volcanic terroir.</p>
+      <p>Our <strong>Geisha</strong>, planted as high as <strong>2,100 meters above sea level</strong>, is only two years young. We wait with anticipation to share this rare expression with the world in the seasons to come.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote">
+  <div class="quote-bg" id="quoteBg"></div>
+  <div class="quote-veil"></div>
+  <div class="quote-content reveal">
+    <div class="mark">"</div>
+    <blockquote>The same ash that one day buried us, made our soil extraordinary.</blockquote>
+    <cite>— Five generations of the Maldonado family</cite>
+  </div>
+</section>
+
+<!-- LA ROSITA -->
+<section class="rosita">
+  <div class="wrap">
+    <div class="rosita-grid">
+      <div class="rosita-img reveal">
+        <img src="images/larosita-volcan.jpg" alt="La Rosita — the summit and slopes of Volcán Lacandón">
+        <span class="rosita-tag">Volcán Lacandón · The Summit Lands</span>
+      </div>
+      <div class="rosita-text reveal">
+        <span class="eyebrow">La Rosita</span>
+        <h2>Where the volcano<br><em>meets the sky</em></h2>
+        <p>Within the boundaries of San Isidro Maldonado Estate, on its highest and most remote lands, lies the place that holds the purest soul of the hacienda — <strong>La Rosita</strong>. It is not a separate place; it is the highest heart of San Isidro itself: the very summit of Volcán Lacandón and its principal slopes.</p>
+        <p>Here, terroir defines everything. The mineral-rich volcanic soils, the cold wind that descends from the summit, the mist that never fully lifts, and the dramatic swings between day and night — every element leaves its mark on every single bean.</p>
+        <p class="rosita-close">There is no other place in Guatemala with this profile.<br>There is no other coffee with this origin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE LOT -->
+<section class="lot">
+  <div class="wrap">
+    <div class="lot-head reveal">
+      <div class="section-ornament">✦ ✦ ✦</div>
+      <span class="eyebrow">The Winning Lot</span>
+      <h2>The patio that breathed <em>peaches</em></h2>
+      <p>For days, the drying beds smelled of ripe stone fruit. As the cherries rested in their own honeyed mucilage beneath the highland sun, the air filled with a vivid peachy perfume — a fragrance so alive the patio seemed an orchard at harvest. This is the soul of our Honey Bourbon.</p>
+    </div>
+    <div class="lot-showcase cycle reveal">
+      <figure>
+        <span class="cycle-step">01 · Bloom</span>
+        <img src="images/floracion.jpg" alt="Coffee blossoms — the beginning of the cycle">
+        <figcaption>White blossoms perfume the slopes — where every harvest begins</figcaption>
+      </figure>
+      <figure>
+        <span class="cycle-step">02 · Cherry</span>
+        <img src="images/cereza-honey.jpg" alt="Ripe Bourbon cherries before depulping">
+        <figcaption>Hand-picked ripe Bourbon cherries, at peak maturity</figcaption>
+      </figure>
+      <figure>
+        <span class="cycle-step">03 · Honey</span>
+        <img src="images/lote-ganador-honey.jpg" alt="The winning Honey lot drying — La Rosita">
+        <figcaption>Slow-dried in a solar greenhouse — the peachy soul emerges</figcaption>
+      </figure>
+    </div>
+    <div class="lot-specs reveal">
+      <div><div class="k">Score</div><div class="v">88.93</div></div>
+      <div><div class="k">Process</div><div class="v">Honey</div></div>
+      <div><div class="k">Variety</div><div class="v">Red Bourbon</div></div>
+      <div class="spec-split">
+        <div class="spec-half"><div class="k">Lot Altitude</div><div class="v">1,500–1,600m</div></div>
+        <div class="spec-half"><div class="k">Farm Altitude</div><div class="v">1,400–2,100m</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOLADES -->
+<section class="accolades">
+  <div class="wrap">
+    <div class="accolades-head reveal">
+      <span class="eyebrow">A Legacy of Excellence</span>
+      <h2>Not one honor,<br>but <em>many</em></h2>
+      <p>The same harvest that earned a Cup of Excellence also swept Anacafé's regional and national podiums.</p>
+    </div>
+    <div class="accolades-grid">
+      <div class="accolade-card featured has-bg bg-coe reveal">
+        <div class="accolade-emblem"><span class="star">✦</span><span class="place">3<sup>rd</sup></span></div>
+        <h3>Cup of Excellence</h3>
+        <div class="accolade-cat">Experimental / One of a Kind · 88.93 pts</div>
+        <div class="accolade-org">Guatemala 2026</div>
+      </div>
+      <div class="accolade-card has-bg bg-regional reveal">
+        <div class="accolade-emblem"><span class="star">✦</span><span class="place">1<sup>st</sup></span></div>
+        <h3>Regional Competition</h3>
+        <div class="accolade-cat">Process Category · Region I<br>San Marcos &amp; Quetzaltenango</div>
+        <div class="accolade-org">Anacafé · Harvest 2025/26</div>
+      </div>
+      <div class="accolade-card has-bg bg-national reveal">
+        <div class="accolade-emblem"><span class="star">✦</span><span class="place">2<sup>nd</sup></span></div>
+        <h3>National Competition</h3>
+        <div class="accolade-cat">Fine Robustas, Honey · 86 pts</div>
+        <div class="accolade-org">Anacafé · Harvest 2025/26</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LINEAGE -->
+<section class="lineage">
+  <div class="wrap">
+    <span class="eyebrow">A Living Legacy</span>
+    <h2>Five generations,<br>one <em>unbroken</em> cup</h2>
+    <p>From the founders who planted the first trees, to the heirs who raise their cups today — San Isidro is not merely a farm. It is a corner of history, guarded with love, passed from hand to hand for more than 125 years.</p>
+    <div class="lineage-grid">
+      <div class="lineage-card reveal">
+        <figure class="founders-fig"><img src="images/fundadores.jpg" alt="The founding generation, Pennsylvania 1902"></figure>
+        <div class="yr">1902</div>
+        <div class="lbl">The Founders</div>
+      </div>
+      <div class="lineage-bridge reveal">
+        <div class="bridge-line"></div>
+        <div class="bridge-text">125+<span>years</span></div>
+        <div class="bridge-line"></div>
+      </div>
+      <div class="lineage-card reveal">
+        <figure><img src="images/generacion-actual.jpg" alt="The current generation celebrating Cup of Excellence 2026"></figure>
+        <div class="yr">2026</div>
+        <div class="lbl">The Fourth &amp; Fifth Generations · Cup of Excellence</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-veil"></div>
+  <div class="wrap">
+    <div class="cta-content reveal">
+      <span class="eyebrow">The Auction</span>
+      <h2>Taste the <em>phoenix</em><br>that rose from the ashes</h2>
+      <p>Request your sample through the official Cup of Excellence platform and experience La Rosita lot by San Isidro Estate before the auction.</p>
+      <div class="date">Auction · July 23, 2026 · 13:00 UTC</div>
+      <a class="btn" href="https://allianceforcoffeeexcellence.org/guatemala-2026/" target="_blank" rel="noopener">
+        Request a Sample &amp; Register <span class="arr">→</span>
+      </a>
+      <p class="cta-note"><span class="oneliner">Rank #3 · Experimental / One of a Kind · La Rosita — Agrícola San Isidro, S.A.</span>
+      Questions? Write to <a href="mailto:sanisidromaldonado@gmail.com">sanisidromaldonado@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fmark">SAN ISIDRO</div>
+  <div class="fline">Rooted in Family Tradition · Since 1896</div>
+  <div class="fcontact">Quetzaltenango, Guatemala</div>
+  <div class="fsocial">
+    <a class="social-ic" href="https://facebook.com/sanisidrocoffee" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg>
+    </a>
+    <a class="femail" href="mailto:sanisidromaldonado@gmail.com">sanisidromaldonado@gmail.com</a>
+    <a class="social-ic" href="https://instagram.com/sanisidromcoffee" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c2.72 0 3.06.01 4.12.06 1.07.05 1.8.22 2.43.47.66.25 1.22.6 1.77 1.15.55.55.9 1.11 1.15 1.77.25.63.42 1.36.47 2.43.05 1.07.06 1.4.06 4.12s-.01 3.06-.06 4.12c-.05 1.07-.22 1.8-.47 2.43-.25.66-.6 1.22-1.15 1.77-.55.55-1.11.9-1.77 1.15-.63.25-1.36.42-2.43.47-1.07.05-1.4.06-4.12.06s-3.06-.01-4.12-.06c-1.07-.05-1.8-.22-2.43-.47-.66-.25-1.22-.6-1.77-1.15-.55-.55-.9-1.11-1.15-1.77-.25-.63-.42-1.36-.47-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.07.22-1.8.47-2.43.25-.66.6-1.22 1.15-1.77.55-.55 1.11-.9 1.77-1.15.63-.25 1.36-.42 2.43-.47C8.94 2.01 9.28 2 12 2Zm0 1.8c-2.67 0-2.99.01-4.04.06-.98.04-1.51.21-1.86.35-.47.18-.8.4-1.15.75-.35.35-.57.68-.75 1.15-.14.35-.31.88-.35 1.86-.05 1.05-.06 1.37-.06 4.04s.01 2.99.06 4.04c.04.98.21 1.51.35 1.86.18.47.4.8.75 1.15.35.35.68.57 1.15.75.35.14.88.31 1.86.35 1.05.05 1.37.06 4.04.06s2.99-.01 4.04-.06c.98-.04 1.51-.21 1.86-.35.47-.18.8-.4 1.15-.75.35-.35.57-.68.75-1.15.14-.35.31-.88.35-1.86.05-1.05.06-1.37.06-4.04s-.01-2.99-.06-4.04c-.04-.98-.21-1.51-.35-1.86-.18-.47-.4-.8-.75-1.15-.35-.35-.68-.57-1.15-.75-.35-.14-.88-.31-1.86-.35-1.05-.05-1.37-.06-4.04-.06Zm0 3.07a5.13 5.13 0 1 1 0 10.26 5.13 5.13 0 0 1 0-10.26Zm0 8.46a3.33 3.33 0 1 0 0-6.66 3.33 3.33 0 0 0 0 6.66Zm6.54-8.66a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+/* ---------- Loader ---------- */
+window.addEventListener('load', ()=>{
+  const tl = gsap.timeline();
+  tl.to('.loader-logo',{opacity:1,y:0,duration:1.2,ease:'power3.out'})
+    .to('.loader-line',{width:140,duration:1,ease:'power2.inOut'},'-=.5')
+    .to('.loader-sub',{opacity:1,duration:.8},'-=.5')
+    .to('#loader',{opacity:0,duration:1,delay:.6,onComplete:()=>{
+        document.getElementById('loader').classList.add('hidden');
+    }})
+    .from('.hero h1',{y:60,opacity:0,duration:1.3,ease:'power4.out'},'-=.6')
+    .from('.hero-award',{y:20,opacity:0,duration:1},'-=1')
+    .from('.hero-tagline',{y:20,opacity:0,duration:1},'-=.8')
+    .from('.hero-meta div',{y:20,opacity:0,duration:.8,stagger:.12},'-=.7')
+    .from('.scroll-cue',{opacity:0,duration:1},'-=.4');
+});
+
+gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- Progress bar ---------- */
+ScrollTrigger.create({
+  start:0,end:'max',
+  onUpdate:self=>{document.getElementById('progress').style.width=(self.progress*100)+'%';}
+});
+
+/* ---------- Hero parallax ---------- */
+gsap.to('#heroBg',{yPercent:22,scale:1.20,ease:'none',
+  scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('#quoteBg',{yPercent:7,ease:'none',
+  scrollTrigger:{trigger:'.quote',start:'top bottom',end:'bottom top',scrub:true}});
+
+/* ---------- Reveal on scroll ---------- */
+gsap.utils.toArray('.reveal').forEach(el=>{
+  gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'power3.out',
+    scrollTrigger:{trigger:el,start:'top 82%'}});
+});
+
+/* ---------- Chapter image zoom ---------- */
+gsap.utils.toArray('.chapter-img img, .lineage-card img, .rosita-img img, .lot-showcase img').forEach(img=>{
+  gsap.fromTo(img,{scale:1.18},{scale:1,ease:'none',
+    scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:true}});
+});
+</script>
+</body>
+</html>
